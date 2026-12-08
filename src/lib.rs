@@ -20,6 +20,8 @@ pub enum SDF {
 
     /// Organic
     BokChoy,
+    // 2.3, 1, 1.2
+    SpinyLobster,
 }
 
 macro_rules! mapping {
@@ -52,6 +54,7 @@ impl SDF {
             ShintoShrine => shinto_shrine(p),
             NamsanTower => namsan_tower(p),
             BokChoy => bokchoy(p),
+            SpinyLobster => spiny_lobster(p, 0.),
         }
     }
     mapping!([
@@ -60,5 +63,6 @@ impl SDF {
         SDF::ShintoShrine => "shinto-shrine",
         SDF::NamsanTower => "namsan-tower",
         SDF::BokChoy => "bok-choy",
+        SDF::SpinyLobster => "spiny-lobster",
     ]);
 }
