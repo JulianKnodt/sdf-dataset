@@ -1,10 +1,11 @@
-pub mod animal;
 pub mod architecture;
 pub mod geometry;
+pub mod organic;
 pub mod vehicles;
 
 use architecture::*;
 use geometry::*;
+use organic::*;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SDF {
@@ -16,6 +17,9 @@ pub enum SDF {
     /// Architecture
     ShintoShrine,
     NamsanTower,
+
+    /// Organic
+    BokChoy,
 }
 
 macro_rules! mapping {
@@ -25,7 +29,7 @@ macro_rules! mapping {
         $( $var => $name, )*
       }
     }
-    pub fn all() -> [Self; { [$({ $var; },)*].len() }] {
+    pub fn all() -> [Self; { [$({ let _ = $var; () },)*].len() }] {
       [$( $var, )*]
     }
     pub fn from_str(s: &str) -> Option<Self> {
@@ -47,6 +51,7 @@ impl SDF {
             Trefoil => trefoil(p),
             ShintoShrine => shinto_shrine(p),
             NamsanTower => namsan_tower(p),
+            BokChoy => bokchoy(p),
         }
     }
     mapping!([
@@ -54,5 +59,6 @@ impl SDF {
         SDF::Trefoil => "trefoil",
         SDF::ShintoShrine => "shinto-shrine",
         SDF::NamsanTower => "namsan-tower",
+        SDF::BokChoy => "bok-choy",
     ]);
 }
