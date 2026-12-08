@@ -24,4 +24,3 @@ pub fn cone(p: Vec3) -> f32 {
 
     sd_cone(translated_p, c, 2.0)
 }
-
