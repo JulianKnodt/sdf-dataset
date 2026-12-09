@@ -1,11 +1,14 @@
 pub mod architecture;
 pub mod geometry;
+pub mod mechanical;
 pub mod organic;
 pub mod vehicles;
 
 use architecture::*;
 use geometry::*;
+use mechanical::*;
 use organic::*;
+use vehicles::*;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SDF {
@@ -20,8 +23,14 @@ pub enum SDF {
 
     /// Organic
     BokChoy,
-    // 2.3, 1, 1.2
     SpinyLobster,
+
+    /// Vehicle
+    TieFighter,
+    OldCar,
+
+    /// Mechanical
+    GrandPiano,
 }
 
 macro_rules! mapping {
@@ -55,6 +64,9 @@ impl SDF {
             NamsanTower => namsan_tower(p),
             BokChoy => bokchoy(p),
             SpinyLobster => spiny_lobster(p, 0.),
+            TieFighter => tie_fighter(p),
+            OldCar => oldcar(p),
+            GrandPiano => grand_piano(p),
         }
     }
     mapping!([
@@ -64,5 +76,8 @@ impl SDF {
         SDF::NamsanTower => "namsan-tower",
         SDF::BokChoy => "bok-choy",
         SDF::SpinyLobster => "spiny-lobster",
+        SDF::TieFighter => "tie-fighter",
+        SDF::OldCar => "old-car",
+        SDF::GrandPiano => "grand-piano",
     ]);
 }

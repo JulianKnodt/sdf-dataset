@@ -405,21 +405,8 @@ fn dist_car(p_in: Vec3) -> f32 {
 ///
 /// `p_in`: World-space position.
 pub fn oldcar(p_in: Vec3) -> f32 {
-    let mut p = p_in + Vec3::new(0.0, 0.05, 0.0);
-
-    // Original GLM operation:
-    // p = p * rotationMatrix(vec3(1,0,0), pi/2)
-    //
-    // This is row-vector multiplication.
-
-    let c = 0.0_f32;
-    let s = 1.0_f32;
-
-    let py = p.y * c + p.z * s;
-    let pz = -p.y * s + p.z * c;
-
-    p.y = py;
-    p.z = pz;
+    let mut p = p_in + Vec3::new(0.0, -0.5, 0.0);
+    std::mem::swap(&mut p.y, &mut p.z);
 
     dist_car(p)
 }
